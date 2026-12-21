@@ -5,6 +5,7 @@ import { doc, getDoc } from 'firebase/firestore';
 import { db } from '../firebase';
 import Modal from './Modal';
 import Spinner from './Spinner';
+import CalificarViandas from './CalificarViandas';
 import './MenuSelector.css';
 
 const MenuSelector = () => {
@@ -171,6 +172,7 @@ const MenuSelector = () => {
           )}
         </div>
       )}
+      <CalificarViandas />
       <div className="menu-buttons">
         <button 
           className="menu-button editar-usuario"

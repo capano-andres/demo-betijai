@@ -44,5 +44,13 @@ const catalogoConfig = {
 const catalogoApp = initializeApp(catalogoConfig, "catalogo");
 export const catalogDb = getFirestore(catalogoApp);
 export const catalogStorage = getStorage(catalogoApp);
+// Auth propia del catálogo (sesión anónima, independiente de la sesión del cliente)
+export const catalogAuth = getAuth(catalogoApp);
+
+// Identificador de este cliente dentro del catálogo compartido.
+// Por defecto usa el projectId de Firebase del cliente, que es distinto en cada clon.
+export const CLIENTE_ID = import.meta.env.VITE_CLIENTE_ID || firebaseConfig.projectId;
+// Nombre que ve el dueño de Beti Jai en el panel central ("Juan Pérez · Demo Beti Jai")
+export const CLIENTE_NOMBRE = import.meta.env.VITE_CLIENTE_NOMBRE || "Demo Beti Jai";
 
 export { app };
